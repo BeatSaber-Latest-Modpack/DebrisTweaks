@@ -80,6 +80,7 @@ namespace DebrisTweaks
                     return;
                 } 
             }
+            Logger.log.Warn("Could not find the performance test level button.");
         }
 
     }
