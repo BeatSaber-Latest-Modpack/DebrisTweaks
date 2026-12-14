@@ -1,4 +1,5 @@
-﻿using BeatSaberMarkupLanguage;
+﻿using System;
+using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.MenuButtons;
 
 namespace DebrisTweaks
@@ -22,7 +23,14 @@ namespace DebrisTweaks
         }
         public static void RemoveMenuButton()
         {
-            MenuButtons.Instance.UnregisterButton(dtButton);
+            try
+            {
+                MenuButtons.Instance.UnregisterButton(dtButton);
+            }
+            catch (InvalidOperationException)
+            {
+                // Main menu not initialized yet; nothing to remove.
+            }
         }
     }
 }

@@ -34,11 +34,18 @@ namespace DebrisTweaks
             }
         }
 
-        [OnDisable]
-        public static void Disable()
+        public static void RemovePatches()
         {
-            harmPatcher.UnpatchSelf();
+            harmPatcher?.UnpatchSelf();
             harmPatcher = null;
+        }
+
+        [OnDisable]
+        public void Disable()
+        {
+            MainMenuAwaiter.MainMenuInitializing -= UISingleton.RegMenuButton;
+            UISingleton.RemoveMenuButton();
+            RemovePatches();
         }
 
     }

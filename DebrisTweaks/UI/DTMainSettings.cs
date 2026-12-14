@@ -45,7 +45,7 @@ namespace DebrisTweaks
             flowCord.ApplyResponsiveVisibility(true);
             if (nospawnSetting) nospawnSetting.Interactable = newval;
             if (newval) Plugin.ApplyPatches();
-            else Plugin.Disable();
+            else Plugin.RemovePatches();
         }
 
         [UIAction("reset")]
