@@ -1,7 +1,7 @@
 ﻿using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
-using BS_Utils.Utilities;
 using BeatSaberMarkupLanguage.Components.Settings;
+using HarmonyLib;
 using UnityEngine;
 
 namespace DebrisTweaks
@@ -43,7 +43,7 @@ namespace DebrisTweaks
             Settings.instance.EnableTweaks = newval;
             DTFlowCoordinator flowCord = UISingleton.flowCoordinator;
             flowCord.ApplyResponsiveVisibility(true);
-            if (nospawnSetting) nospawnSetting.interactable = newval;
+            if (nospawnSetting) nospawnSetting.Interactable = newval;
             if (newval) Plugin.ApplyPatches();
             else Plugin.Disable();
         }
@@ -76,7 +76,7 @@ namespace DebrisTweaks
                 if (lstart.gameObject.name == "PerformanceTestLevelButton") 
                 {
                     Logger.log.Info("Starting debris test...");
-                    lstart.StartLevel();
+                    StartCoroutine((System.Collections.IEnumerator)AccessTools.Method(typeof(SimpleLevelStarter), "StartLevel").Invoke(lstart, null));
                     return;
                 } 
             }

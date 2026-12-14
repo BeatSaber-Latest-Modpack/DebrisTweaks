@@ -3,7 +3,7 @@ using BeatSaberMarkupLanguage.MenuButtons;
 
 namespace DebrisTweaks
 {
-    public class UISingleton : PersistentSingleton<UISingleton>
+    public static class UISingleton
     {
         public static MenuButton dtButton = new MenuButton("Debris Tweaks", "Modify note debris settings!", OpenBGMenu);
         public static DTFlowCoordinator flowCoordinator;
@@ -14,15 +14,15 @@ namespace DebrisTweaks
             {
                 flowCoordinator = BeatSaberUI.CreateFlowCoordinator<DTFlowCoordinator>();
             }
-            BeatSaberUI.MainFlowCoordinator.PresentFlowCoordinator(flowCoordinator, null, HMUI.ViewController.AnimationDirection.Horizontal, false);
+            BeatSaberUI.MainFlowCoordinator.PresentFlowCoordinator(flowCoordinator, null, HMUI.ViewController.AnimationDirection.Horizontal, false, false);
         }
         public static void RegMenuButton()
         {
-            MenuButtons.instance.RegisterButton(dtButton);
+            MenuButtons.Instance.RegisterButton(dtButton);
         }
         public static void RemoveMenuButton()
         {
-            MenuButtons.instance.UnregisterButton(dtButton);
+            MenuButtons.Instance.UnregisterButton(dtButton);
         }
     }
 }

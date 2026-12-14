@@ -25,7 +25,7 @@ namespace DebrisTweaks
             {
                 _OverrideLifespan = value;
                 Settings.instance.OverrideLifespan = value;
-                if (lifespanSetting) lifespanSetting.interactable = value;
+                if (lifespanSetting) lifespanSetting.Interactable = value;
             }
         }
 

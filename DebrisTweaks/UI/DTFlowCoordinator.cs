@@ -49,7 +49,7 @@ namespace DebrisTweaks
         {
             if (firstActivation)
             {
-                SetTitle("Debris Tweaks");
+                SetTitle("Debris Tweaks", ViewController.AnimationType.In);
                 showBackButton = true;
                 ProvideInitialViewControllers(mainView, leftView, rightView);
             }
@@ -57,7 +57,7 @@ namespace DebrisTweaks
 
         protected override void BackButtonWasPressed(ViewController topViewController)
         {
-            BeatSaberUI.MainFlowCoordinator.DismissFlowCoordinator(this, null, ViewController.AnimationDirection.Horizontal);
+            BeatSaberUI.MainFlowCoordinator.DismissFlowCoordinator(this, ViewController.AnimationDirection.Horizontal, null, false);
         }
 
 

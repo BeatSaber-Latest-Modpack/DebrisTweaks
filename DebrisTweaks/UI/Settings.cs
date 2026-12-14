@@ -8,9 +8,11 @@ namespace DebrisTweaks
     }
 
 
-    class Settings : PersistentSingleton<Settings>
+    class Settings
     {
-        private Config config;
+        public static Settings instance { get; } = new Settings();
+
+        private readonly Config config = new Config("DebrisTweaks");
 
         // Main
         public bool EnableTweaks
@@ -66,11 +68,6 @@ namespace DebrisTweaks
         {
             get => config.GetFloat("Cosmetic", "Debris Scale", 1);
             set => config.SetFloat("Cosmetic", "Debris Scale", value);
-        }
-
-        public void Awake()
-        {
-            config = new Config("DebrisTweaks");
         }
     }
 

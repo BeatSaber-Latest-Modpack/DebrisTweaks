@@ -1,6 +1,6 @@
-﻿using HarmonyLib;
+﻿using BeatSaberMarkupLanguage.Util;
+using HarmonyLib;
 using IPA;
-using IPA.Config;
 using IPALogger = IPA.Logging.Logger;
 
 namespace DebrisTweaks
@@ -12,7 +12,7 @@ namespace DebrisTweaks
         static Harmony harmPatcher;
 
         [Init]
-        public Plugin(IPALogger logger, [Config.Prefer("json")] IConfigProvider cfgProvider)
+        public Plugin(IPALogger logger)
         {
             Logger.log = logger;
         }
@@ -20,9 +20,8 @@ namespace DebrisTweaks
         [OnEnable]
         public void Enable()
         {
-            PersistentSingleton<Settings>.TouchInstance();
-            PersistentSingleton<UISingleton>.TouchInstance();
-            UISingleton.RegMenuButton();
+            _ = Settings.instance;
+            MainMenuAwaiter.MainMenuInitializing += UISingleton.RegMenuButton;
             ApplyPatches();
         }
 
@@ -31,14 +30,14 @@ namespace DebrisTweaks
             if (Settings.instance.EnableTweaks && harmPatcher == null)
             {
                 harmPatcher = new Harmony(assemblyName);
-                harmPatcher.PatchAll();
+                harmPatcher.PatchAll(typeof(Plugin).Assembly);
             }
         }
 
         [OnDisable]
         public static void Disable()
         {
-            harmPatcher.UnpatchAll(assemblyName);
+            harmPatcher.UnpatchSelf();
             harmPatcher = null;
         }
 
