@@ -51,8 +51,9 @@ namespace DebrisTweaks
             {
                 SetTitle("Debris Tweaks", ViewController.AnimationType.In);
                 showBackButton = true;
-                ProvideInitialViewControllers(mainView, leftView, rightView);
             }
+            ApplyResponsiveVisibility();
+            ProvideInitialViewControllers(mainView, leftView, rightView, null, null);
         }
 
         protected override void BackButtonWasPressed(ViewController topViewController)
